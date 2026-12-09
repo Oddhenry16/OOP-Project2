@@ -1,13 +1,31 @@
 #BlueJ class context
-#Tue Dec 08 11:22:48 CST 2026
+#Wed Dec 09 11:41:36 CST 2026
 comment0.target=dataExtracter
-comment0.text=\r\n Write a description of class dataExtracter here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
-comment1.target=void findByDate()
-comment2.target=void populateTreeMap()
-comment3.target=java.util.TreeMap sortedByDate()
-comment4.target=dataExtracter()
-comment4.text=\r\n Constructor for objects of class dataExtracter\r\n
-comment5.target=void find()
-comment6.target=void populateHashMap()
-comment6.text=\r\n An example of a method - replace this comment with your own\r\n\r\n @param  y  a sample parameter for a method\r\n @return    the sum of x and y\r\n
-numComments=7
+comment0.text=\r\n Reads, stores, queries, and appends student habit records from "oop data.txt".\r\n\r\n @author Your Name\r\n @version 2026-12-09\r\n
+comment1.target=dataExtracter()
+comment1.text=\r\n Default constructor loading from "oop data.txt".\r\n
+comment10.target=java.util.HashSet getUniqueLocations()
+comment10.text=@return HashSet of unique locations
+comment11.target=java.util.TreeSet getChronologicalDates()
+comment11.text=@return TreeSet of unique dates in chronological order
+comment2.params=filename
+comment2.target=dataExtracter(java.lang.String)
+comment2.text=\r\n Overloaded constructor allowing a custom filename from command-line arguments.\r\n\r\n @param filename path to the data file\r\n
+comment3.target=void loadData()
+comment3.text=\r\n Reads the data file in one pass and populates all collections safely.\r\n
+comment4.params=date timeString
+comment4.target=void appendRecord(java.lang.String, java.lang.String)
+comment4.text=\r\n Appends a new session entry to the data file and refreshes collections.\r\n\r\n @param date       date string (e.g., "12/09/2026")\r\n @param timeString time when the run finished (e.g., "9\:30")\r\n @param record     ActivityLog subclass object to write\r\n @throws IOException if writing fails\r\n
+comment5.params=searchDate
+comment5.target=java.util.ArrayList find(java.lang.String)
+comment5.text=\r\n METHOD OVERLOADING (1 of 2)\: Finds all sessions on a given date.\r\n\r\n @param searchDate date string to search\r\n @return list of matching ActivityLog objects\r\n
+comment6.params=searchDate searchTime
+comment6.target=ActivityLog find(java.lang.String, java.lang.String)
+comment6.text=\r\n METHOD OVERLOADING (2 of 2)\: Finds a specific session by date and time.\r\n\r\n @param searchDate date string to search\r\n @param searchTime time string (e.g., "9\:00" or "900")\r\n @return matching ActivityLog, or null if not found\r\n
+comment7.target=void findByDate()
+comment7.text=\r\n Console lookup by date using an Iterator.\r\n
+comment8.target=java.util.TreeMap getSortedByDate()
+comment8.text=@return TreeMap of records grouped and sorted by date
+comment9.target=java.util.ArrayList getAllRecords()
+comment9.text=@return ArrayList of all loaded records
+numComments=12

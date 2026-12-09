@@ -1,0 +1,14 @@
+#BlueJ class context
+#Wed Dec 09 11:42:56 CST 2026
+comment0.target=HabitTrackerApp
+comment0.text=\r\n Main Swing GUI and CLI entry point for the Student Habit & Speed-Bridge Tracker.\r\n Supports command-line arguments\: [filename] [--report]\r\n\r\n @author Your Name\r\n @version 2026-12-09\r\n
+comment1.params=filename
+comment1.target=HabitTrackerApp(java.lang.String)
+comment1.text=\r\n Constructs and displays the GUI window.\r\n\r\n @param filename data file path (defaults to "oop data.txt")\r\n
+comment2.target=void buildGUI()
+comment3.target=void saveEntry()
+comment4.target=void refreshViews()
+comment5.params=args
+comment5.target=void main(java.lang.String[])
+comment5.text=\r\n Application entry point supporting optional command-line arguments.\r\n\r\n @param args args[0] \= filename (optional), args[1] \= "--report" for console output\r\n
+numComments=6

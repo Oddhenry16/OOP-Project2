@@ -1,176 +1,192 @@
-import java.util.ArrayList;
-import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.Iterator;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.InputMismatchException;
+import java.util.Iterator;
+import java.util.Scanner;
 import java.util.TreeMap;
-import javax.swing.*;
-import java.awt.*;
-
+import java.util.TreeSet;
 
 /**
- * Write a description of class dataExtracter here.
+ * Reads, stores, queries, and appends student habit records from "oop data.txt".
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author Your Name
+ * @version 2026-12-09
  */
-public class dataExtracter
-{
-    // instance variables - replace the example below with your own
-    private int x;
-    private HashMap<String, fullSet> finder;
-    private TreeMap<String, ArrayList<fullSet>> sortedByDate;
-    public void findByDate()
-    {
-        Scanner input = new Scanner(System.in);
-        System.out.println("enter the date: ");
-        String searchDate = input.next();
-        if (sortedByDate.containsKey(searchDate)) {
-            ArrayList<fullSet> runs = sortedByDate.get(searchDate);
-            System.out.println("\nFound " + runs.size() + " run(s) on " + searchDate + ":");
-            for (int i = 0; i < runs.size(); i++) {
-                fullSet result = runs.get(i);
-                System.out.println("\n--- Run " + (i + 1) + " ---");
-                System.out.println("Homework: " + result.getHomework());
-                System.out.println("Screen Time: " + result.getScreenTime());
-                System.out.println("Food: " + result.getFood());
-                System.out.println("Where: " + result.getWhere());
-                System.out.println("Noise: " + result.getNoise());
-                System.out.println("PreMine: " + result.getPreMine());
-                System.out.println("Sleep: " + result.getSleep());
-                System.out.println("Mine Time: " + result.getMineTime());
-        }
-        } else {
-        System.out.println("not found");
-        }
-    }
-        
+public class dataExtracter {
+    private static final String DEFAULT_FILE = "oop data.txt";
 
-    public void populateTreeMap()
-    {
-        this.sortedByDate = new TreeMap<>();
-         try {
-              Scanner file = new Scanner(new File("oop data.txt"));
-            for (int i = 0; i < 10; i++) {
-            file.next();
-            }
-            while (file.hasNext()) {
-            String timeString = file.next();
-            int timeTested = Integer.parseInt(timeString.replace(":", ""));
-            double homework = file.nextDouble();
-            double screenTime = file.nextDouble();
-            boolean food = file.nextBoolean();
-            String where = file.next();
-            String date = file.next();
-            int noise = file.nextInt();
-            boolean preMine = file.nextBoolean();
-            int sleep = file.nextInt();
-            double mineTime = file.nextDouble();
-            fullSet allDataButDateTime = new fullSet(noise, sleep, homework, screenTime, 
-                                            mineTime, food, preMine, where); 
-             if (!sortedByDate.containsKey(date)) {
-                sortedByDate.put(date, new ArrayList<>());
-            }
-            sortedByDate.get(date).add(allDataButDateTime);
-                                
-        }
-    
-        file.close();
-        } catch (FileNotFoundException e) {
-        System.out.println("File not found!");
-        }
-    }
-    public TreeMap<String, ArrayList<fullSet>> sortedByDate(){
-        return sortedByDate;
-    }
-    
-        
-    
+    // HashMap is the right choice for O(1) instant lookup by a unique "date time" key.
+    private HashMap<String, ActivityLog> finder;
+
+    // TreeMap is the right choice to group multiple runs per day while keeping dates sorted.
+    private TreeMap<String, ArrayList<ActivityLog>> sortedByDate;
+
+    // HashSet is the right choice to store unique locations ("where") without duplicates
+    // when ordering does not matter.
+    private HashSet<String> uniqueLocations;
+
+    // TreeSet is the right choice to store unique dates in chronological (sorted) order.
+    private TreeSet<String> chronologicalDates;
+
+    private ArrayList<ActivityLog> allRecords;
+    private String filename;
+
     /**
-     * Constructor for objects of class dataExtracter
+     * Default constructor loading from "oop data.txt".
      */
-    public dataExtracter()
-    {
-        // initialise instance variables
-        this.finder = new HashMap<>();
-
-        populateHashMap();
-        populateTreeMap();
-    }
-    public void find()
-    {
-        Scanner input =  new Scanner(System.in);
-        System.out.println("enter the date: ");
-        String searchDate = input.next();
-        System.out.println("");
-        System.out.println("enter the time: ");
-        String searchTime = input.next().replace(":", "");
-        String findKey = searchDate +" " + searchTime;
-        if(finder.containsKey(findKey)){
-            fullSet result = finder.get(findKey);
-             System.out.println("Homework: " + result.getHomework());
-            System.out.println("Screen Time: " + result.getScreenTime());
-            System.out.println("Food: " + result.getFood());
-            System.out.println("Where: " + result.getWhere());
-            System.out.println("Noise: " + result.getNoise());
-            System.out.println("PreMine: " + result.getPreMine());
-            System.out.println("Sleep: " + result.getSleep());
-            System.out.println("Mine Time: " + result.getMineTime());
-        } else {
-            System.out.println("not found");
-        }
-        
+    public dataExtracter() {
+        this(DEFAULT_FILE);
     }
 
     /**
-     * An example of a method - replace this comment with your own
+     * Overloaded constructor allowing a custom filename from command-line arguments.
      *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
+     * @param filename path to the data file
      */
-     public void  populateHashMap()
-    {   
-        /**
-         * not a 100% sure how this works but this is how its soposed to work
-         * but this is how it said to do it online.
-         */ 
-        try
-        {
-            Scanner file = new Scanner(new File("oop data.txt")); 
-            for(int i =0; i<10; i++){
-                file.next();
+    public dataExtracter(String filename) {
+        this.filename = filename;
+        this.finder = new HashMap<>();
+        this.sortedByDate = new TreeMap<>();
+        this.uniqueLocations = new HashSet<>();
+        this.chronologicalDates = new TreeSet<>();
+        this.allRecords = new ArrayList<>();
+        loadData();
+    }
+
+    /**
+     * Reads the data file in one pass and populates all collections safely.
+     */
+    public void loadData() {
+        finder.clear();
+        sortedByDate.clear();
+        uniqueLocations.clear();
+        chronologicalDates.clear();
+        allRecords.clear();
+
+        try (Scanner file = new Scanner(new File(filename))) {
+            for (int i = 0; i < 10 && file.hasNext(); i++) {
+                file.next(); // Skip the 10 header tokens
             }
 
-            while (file.hasNext())
-            {
-                String timeString = file.next();
-                
-                // 2. Removes the colon ("930") and converts it to an int (930)
-                int timeTested = Integer.parseInt(timeString.replace(":", ""));
-                double homework = file.nextDouble();
-                double  screenTime = file.nextDouble();
-                boolean food = file.nextBoolean();
-                String where = file.next();
-                String date = file.next();
-                int noise = file.nextInt();
-                boolean preMine = file.nextBoolean();
-                int sleep = file.nextInt();
-                double mineTime = file.nextDouble();    
-                fullSet allDataButDateTime = new fullSet(noise,  sleep,  homework,   screenTime,
-                             mineTime,  food,  preMine,  where);
-                String key = date + " " + timeTested;
-                finder.put(key, allDataButDateTime);
-                
+            while (file.hasNext()) {
+                try {
+                    String timeString = file.next();
+                    int timeTested = Integer.parseInt(timeString.replace(":", ""));
+                    double homework = file.nextDouble();
+                    double screenTime = file.nextDouble();
+                    boolean food = file.nextBoolean();
+                    String where = file.next();
+                    String date = file.next();
+                    int noise = file.nextInt();
+                    boolean preMine = file.nextBoolean();
+                    int sleep = file.nextInt();
+                    double mineTime = file.nextDouble();
 
-            }
+                    // Polymorphism: store subclass instances under ActivityLog reference
+                    ActivityLog entry = (sleep >= 8)
+                            ? new WeekendMineSet(noise, sleep, homework, screenTime,
+                                    mineTime, food, preMine, where, true)
+                            : new fullSet(noise, sleep, homework, screenTime,
+                                    mineTime, food, preMine, where);
 
-            file.close();
+                    finder.put(date + " " + timeTested, entry);
+                    sortedByDate.putIfAbsent(date, new ArrayList<>());
+                    sortedByDate.get(date).add(entry);
+                    uniqueLocations.add(where);
+                    chronologicalDates.add(date);
+                    allRecords.add(entry);
+
+                } catch (InputMismatchException | NumberFormatException | InvalidHabitDataException e) {
+                    System.err.println("Skipping invalid row: " + e.getMessage());
+                    if (file.hasNextLine()) {
+                        file.nextLine();
+                    }
+                }
             }
-            catch (FileNotFoundException e)
-            {
-            System.out.println("File not found!");
-            }
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + filename);
         }
+    }
 
+    /**
+     * Appends a new session entry to the data file and refreshes collections.
+     *
+     * @param date       date string (e.g., "12/09/2026")
+     * @param timeString time when the run finished (e.g., "9:30")
+     * @param record     ActivityLog subclass object to write
+     * @throws IOException if writing fails
+     */
+    public void appendRecord(String date, String timeString, ActivityLog record) throws IOException {
+        try (PrintWriter out = new PrintWriter(new FileWriter(filename, true))) {
+            out.printf("%n%s\t%.2f\t%.2f\t%b\t%s\t%s\t%d\t%b\t%d\t%.2f",
+                    timeString, record.getHomework(), record.getScreenTime(),
+                    record.getFood(), record.getWhere(), date,
+                    record.getNoise(), record.getPreMine(),
+                    record.getSleep(), record.getMineTime());
+        }
+        loadData();
+    }
+
+    /**
+     * METHOD OVERLOADING (1 of 2): Finds all sessions on a given date.
+     *
+     * @param searchDate date string to search
+     * @return list of matching ActivityLog objects
+     */
+    public ArrayList<ActivityLog> find(String searchDate) {
+        return sortedByDate.getOrDefault(searchDate, new ArrayList<>());
+    }
+
+    /**
+     * METHOD OVERLOADING (2 of 2): Finds a specific session by date and time.
+     *
+     * @param searchDate date string to search
+     * @param searchTime time string (e.g., "9:00" or "900")
+     * @return matching ActivityLog, or null if not found
+     */
+    public ActivityLog find(String searchDate, String searchTime) {
+        String cleanTime = searchTime.replace(":", "");
+        return finder.get(searchDate + " " + cleanTime);
+    }
+
+    /**
+     * Console lookup by date using an Iterator.
+     */
+    public void findByDate() {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter the date (e.g., 12/09/2026): ");
+        String searchDate = input.next();
+        ArrayList<ActivityLog> runs = find(searchDate);
+
+        if (!runs.isEmpty()) {
+            Iterator<ActivityLog> it = runs.iterator();
+            int count = 1;
+            while (it.hasNext()) {
+                ActivityLog r = it.next();
+                System.out.printf("Run %d [%s]: Sleep=%d, HW=%.1f, Bridge=%.2fs, Where=%s%n",
+                        count++, r.getSessionType(), r.getSleep(),
+                        r.getHomework(), r.getMineTime(), r.getWhere());
+            }
+        } else {
+            System.out.println("Date not found.");
+        }
+    }
+
+    /** @return TreeMap of records grouped and sorted by date */
+    public TreeMap<String, ArrayList<ActivityLog>> getSortedByDate() { return sortedByDate; }
+
+    /** @return ArrayList of all loaded records */
+    public ArrayList<ActivityLog> getAllRecords() { return allRecords; }
+
+    /** @return HashSet of unique locations */
+    public HashSet<String> getUniqueLocations() { return uniqueLocations; }
+
+    /** @return TreeSet of unique dates in chronological order */
+    public TreeSet<String> getChronologicalDates() { return chronologicalDates; }
 }

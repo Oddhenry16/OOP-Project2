@@ -1,0 +1,26 @@
+#BlueJ class context
+#Wed Dec 09 11:41:57 CST 2026
+comment0.target=HabitAnalyzer
+comment0.text=\r\n Calculates averages, best/worst sessions, correlations, and category groupings.\r\n\r\n @author Your Name\r\n @version 2026-12-09\r\n
+comment1.params=records
+comment1.target=double getAverage(java.util.List)
+comment1.text=\r\n METHOD OVERLOADING (1 of 2)\: Calculates average polymorphic performance score.\r\n\r\n @param records list of ActivityLog entries\r\n @return average score\r\n
+comment2.params=records field
+comment2.target=double getAverage(java.util.List, java.lang.String)
+comment2.text=\r\n METHOD OVERLOADING (2 of 2)\: Calculates average of a chosen numeric field.\r\n\r\n @param records list of ActivityLog entries\r\n @param field   "sleep", "homework", "screentime", "minetime", or "noise"\r\n @return average of that field\r\n
+comment3.params=records
+comment3.target=ActivityLog getBestSession(java.util.List)
+comment3.text=\r\n Finds the highest-scoring session using Streams.\r\n\r\n @param records list of ActivityLog entries\r\n @return best ActivityLog session, or null if empty\r\n
+comment4.params=records
+comment4.target=ActivityLog getWorstSession(java.util.List)
+comment4.text=\r\n Finds the lowest-scoring session using Streams.\r\n\r\n @param records list of ActivityLog entries\r\n @return worst ActivityLog session, or null if empty\r\n
+comment5.params=x y
+comment5.target=double correlation(double[], double[])
+comment5.text=\r\n Calculates Pearson correlation coefficient between two numeric arrays.\r\n\r\n @param x first variable values\r\n @param y second variable values\r\n @return correlation r between -1.0 and 1.0\r\n
+comment6.params=records
+comment6.target=java.util.HashMap avgMineTimeByLocation(java.util.List)
+comment6.text=\r\n Groups records by location ("where") and calculates average speed-bridge time.\r\n HashMap is the right choice for fast key-value lookup by location name.\r\n\r\n @param records list of ActivityLog entries\r\n @return HashMap of location to average speed-bridge time in seconds\r\n
+comment7.params=ext
+comment7.target=java.lang.String buildReport(dataExtracter)
+comment7.text=\r\n Builds the full statistical summary report.\r\n\r\n @param ext populated dataExtracter instance\r\n @return formatted report string\r\n
+numComments=8

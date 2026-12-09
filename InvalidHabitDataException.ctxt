@@ -1,0 +1,8 @@
+#BlueJ class context
+#Wed Dec 09 11:40:20 CST 2026
+comment0.target=InvalidHabitDataException
+comment0.text=\r\n Custom exception thrown when habit or Minecraft speed-bridge data is invalid\r\n (such as negative hours or out-of-range noise levels).\r\n\r\n @author Your Name\r\n @version 2026-12-09\r\n
+comment1.params=message
+comment1.target=InvalidHabitDataException(java.lang.String)
+comment1.text=\r\n Creates a new exception with a helpful error message.\r\n\r\n @param message description of the invalid data\r\n
+numComments=2

@@ -1,5 +1,5 @@
 timetTested	homework/studying	screenTime	food	Where	date		noise	preMine		Sleep	mineTime
- 
+
 9:00		0			4.5		false	dorm	11/13/2026	45	false		6	15.33
 9:06		0			4.5		false	dorm	11/13/2026	45	false		6	15.03
 9:09		0			4.5		false	dorm	11/13/2026	45	false		6	13.07
@@ -7,6 +7,18 @@ timetTested	homework/studying	screenTime	food	Where	date		noise	preMine		Sleep	m
 9:13		0			4.5		false	dorm	11/13/2026	45	false		6	12.07
 9:58		.5			4.5		true	dorm	11/13/2026	45	false		6	12.96	
 10:02		.5			4.5		true	dorm	11/13/2026	45	false		6	12.10
+8:15		1.5			3.5		true	dorm	11/17/2026	42	true		7	12.45
+8:19		1.5			3.5		true	dorm	11/17/2026	42	true		7	11.92
+8:22		1.5			3.5		true	dorm	11/17/2026	44	true		7	12.18
+8:26		1.5			3.5		true	dorm	11/17/2026	44	true		7	11.54
+8:30		1.5			3.5		true	dorm	11/17/2026	42	true		7	12.05
+8:34		1.5			3.5		true	dorm	11/17/2026	42	true		7	11.78
+9:40		0.5			5.0		false	dorm	11/20/2026	48	false		6	14.20
+9:44		0.5			5.0		false	dorm	11/20/2026	50	false		6	13.85
+9:48		0.5			5.0		false	dorm	11/20/2026	50	false		6	14.62
+9:53		0.5			5.0		true	dorm	11/20/2026	48	false		6	13.10
+9:57		0.5			5.0		true	dorm	11/20/2026	46	false		6	12.94
+10:01		0.5			5.0		true	dorm	11/20/2026	46	false		6	13.40
 10:15		0			6		false	home	11/25/2026	50   	false		7	17.61		
 10:19		0			6		false	home	11/25/2026	50	false		7	12.35
 10:24		0			6		false	home	11/25/2026	45	false		7	14.00
@@ -20,9 +32,66 @@ timetTested	homework/studying	screenTime	food	Where	date		noise	preMine		Sleep	m
 11:08		1			4.25		false	dorm	11/30/2026	45	false		6	10.86
 11:11		1			4.25		false	dorm	11/30/2026	45	false		6	11.95
 11:15		1			4.25		false	dorm	11/30/2026	45	false		6	12.65
-
-
-					
-
-
-                    
+5:00		0			1		true	dorm	11/31/2026	45	false		5	14.65
+5:07		0			1		true	dorm	11/31/2026	45	false		5	14.65
+5:10		0			1		true	dorm	11/31/2026	45	false		5	14.65
+5:20		0			1		true	dorm	11/31/2026	45	false		5	14.65
+5:23		0			1		true	dorm	11/31/2026	45	false		5	14.65
+5:24		0			1		true	dorm	11/31/2026	45	false		5	14.65
+8:45		2.0			3.0		true	dorm	12/01/2026	42	true		7	11.82
+8:49		2.0			3.0		true	dorm	12/01/2026	42	true		7	11.40
+8:52		2.0			3.0		true	dorm	12/01/2026	40	true		7	11.95
+8:56		2.0			3.0		true	dorm	12/01/2026	40	true		7	11.15
+9:01		2.0			3.0		true	dorm	12/01/2026	42	true		7	12.04
+9:05		2.0			3.0		true	dorm	12/01/2026	42	true		7	11.63
+7:30		2.5			2.5		true	library	12/02/2026	38	true		8	10.95
+7:34		2.5			2.5		true	library	12/02/2026	38	true		8	10.62
+7:38		2.5			2.5		true	library	12/02/2026	38	true		8	11.10
+7:41		2.5			2.5		true	library	12/02/2026	40	true		8	10.84
+7:45		2.5			2.5		true	library	12/02/2026	40	true		8	11.25
+7:49		2.5			2.5		true	library	12/02/2026	38	true		8	10.70
+7:53		2.5			2.5		true	library	12/02/2026	38	true		8	10.88
+10:10		1.0			4.0		false	dorm	12/03/2026	47	false		6	13.55
+10:14		1.0			4.0		false	dorm	12/03/2026	47	false		6	13.12
+10:18		1.0			4.0		false	dorm	12/03/2026	49	false		6	14.05
+10:22		1.0			4.0		true	dorm	12/03/2026	47	false		6	12.88
+10:26		1.0			4.0		true	dorm	12/03/2026	45	false		6	13.20
+10:30		1.0			4.0		true	dorm	12/03/2026	45	false		6	12.75
+9:15		0.5			5.5		true	dorm	12/04/2026	52	false		6	14.40
+9:20		0.5			5.5		true	dorm	12/04/2026	52	false		6	13.95
+9:24		0.5			5.5		true	dorm	12/04/2026	50	false		6	14.80
+9:29		0.5			5.5		true	dorm	12/04/2026	50	false		6	13.60
+9:33		0.5			5.5		true	dorm	12/04/2026	48	false		6	13.42
+9:38		0.5			5.5		true	dorm	12/04/2026	48	false		6	13.78
+11:05		0			6.0		true	dorm	12/05/2026	44	true		8	11.45
+11:09		0			6.0		true	dorm	12/05/2026	44	true		8	11.12
+11:13		0			6.0		true	dorm	12/05/2026	42	true		8	11.68
+11:18		0			6.0		true	dorm	12/05/2026	42	true		8	10.98
+11:22		0			6.0		true	dorm	12/05/2026	44	true		8	11.34
+11:26		0			6.0		true	dorm	12/05/2026	44	true		8	11.50
+11:30		0			6.0		true	dorm	12/05/2026	42	true		8	11.20
+10:00		1.5			4.5		true	loft	12/06/2026	43	true		8	11.75
+10:04		1.5			4.5		true	loft	12/06/2026	43	true		8	11.30
+10:08		1.5			4.5		true	loft	12/06/2026	45	true		8	12.05
+10:12		1.5			4.5		true	loft	12/06/2026	43	true		8	11.48
+10:17		1.5			4.5		true	loft	12/06/2026	42	true		8	11.62
+10:21		1.5			4.5		true	loft	12/06/2026	42	true		8	11.40
+8:30		2.0			3.5		false	dorm	12/07/2026	46	true		6	12.90
+8:34		2.0			3.5		false	dorm	12/07/2026	46	true		6	12.55
+8:38		2.0			3.5		false	dorm	12/07/2026	48	true		6	13.25
+8:43		2.0			3.5		true	dorm	12/07/2026	46	true		6	12.30
+8:47		2.0			3.5		true	dorm	12/07/2026	45	true		6	12.68
+8:51		2.0			3.5		true	dorm	12/07/2026	45	true		6	12.42
+9:05		2.5			3.0		true	dorm	12/08/2026	41	true		7	11.88
+9:09		2.5			3.0		true	dorm	12/08/2026	41	true		7	11.52
+9:12		2.5			3.0		true	dorm	12/08/2026	40	true		7	11.74
+9:16		2.5			3.0		true	dorm	12/08/2026	40	true		7	11.28
+9:20		2.5			3.0		true	dorm	12/08/2026	41	true		7	11.65
+9:24		2.5			3.0		true	dorm	12/08/2026	41	true		7	11.45
+9:28		2.5			3.0		true	dorm	12/08/2026	40	true		7	11.60
+9:10		1.5			3.5		true	dorm	12/09/2026	42	true		7	11.95
+9:14		1.5			3.5		true	dorm	12/09/2026	42	true		7	11.64
+9:17		1.5			3.5		true	dorm	12/09/2026	40	true		7	11.42
+9:21		1.5			3.5		true	dorm	12/09/2026	40	true		7	11.80
+9:25		1.5			3.5		true	dorm	12/09/2026	42	true		7	11.55
+9:29		1.5			3.5		true	dorm	12/09/2026	42	true		7	11.70

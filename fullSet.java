@@ -1,53 +1,46 @@
-
 /**
- * Write a description of class data_organizers here.
+ * Standard weekday/daily speed-bridging session record.
+ * OOP PILLAR - INHERITANCE: Reuses all fields and validation from ActivityLog.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author Your Name
+ * @version 2026-12-09
  */
-public class fullSet
-{
-    // instance variables - replace the example below with your own
-    private int noise;
-    private int sleep;
-    private double homework;
-    private double  screenTime;
-    private double mineTime;
-    private boolean food;
-    private boolean preMine;
-    private String where;
-    
-    
-    
-    
+public class fullSet extends ActivityLog {
 
     /**
-     * Constructor for objects of class data_organizers
+     * Constructs a standard fullSet session record.
+     *
+     * @param noise      ambient noise level (0-120 dB)
+     * @param sleep      hours slept (0-24)
+     * @param homework   hours of homework (0-24)
+     * @param screenTime hours of screen time (0-24)
+     * @param mineTime   speed-bridge time in seconds (0-120)
+     * @param food       true if user was eating while playing
+     * @param preMine    true if warmed up in Minecraft earlier
+     * @param where      session location
+     * @throws InvalidHabitDataException if validation fails
      */
-    public fullSet(int noise, int sleep, double homework, double  screenTime,
-                            double mineTime, boolean food, boolean preMine, String where)
-    {
-        // initialise instance variables
-        setFullData(noise, sleep, homework, screenTime,mineTime,food,preMine,where);
+    public fullSet(int noise, int sleep, double homework, double screenTime,
+                   double mineTime, boolean food, boolean preMine, String where)
+            throws InvalidHabitDataException {
+        super(noise, sleep, homework, screenTime, mineTime, food, preMine, where);
     }
-    public int getNoise() { return noise; }
-    public int getSleep() { return sleep; }
-    public double getHomework() { return homework; }
-    public double getScreenTime() { return screenTime; }
-    public double getMineTime() { return mineTime; }
-    public boolean getFood() { return food; }
-    public boolean getPreMine() { return preMine; }
-    public String getWhere() { return where; }
-    private void setFullData( int noise, int sleep, double homework, double  screenTime,
-                            double mineTime, boolean food, boolean preMine, String where)
-    {
-        this.noise = noise;
-        this.sleep = sleep;
-        this.homework = homework;
-        this.screenTime = screenTime;
-        this.mineTime = mineTime;
-        this.food = food;
-        this.preMine = preMine;
-        this.where = where;
+
+    // OOP PILLAR - POLYMORPHISM: Overriding superclass methods
+    @Override
+    public String getSessionType() {
+        return "Standard";
+    }
+
+    @Override
+    public double calculateBalanceScore() {
+        double speedBonus = Math.max(0.0, (20.0 - getMineTime()) * 2.5);
+        double score = (getSleep() * 6.0)
+                + (getHomework() * 4.0)
+                + (getFood() ? 6.0 : 0.0)
+                + (getPreMine() ? 8.0 : 0.0)
+                + speedBonus
+                - (getNoise() * 0.2);
+        return Math.max(0.0, Math.min(100.0, score));
     }
 }

@@ -1,18 +1,10 @@
 #BlueJ class context
-#Wed Dec 09 10:26:21 CST 2026
+#Wed Dec 09 11:41:04 CST 2026
 comment0.target=fullSet
-comment0.text=\r\n Write a description of class data_organizers here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
+comment0.text=\r\n Standard weekday/daily speed-bridging session record.\r\n OOP PILLAR - INHERITANCE\: Reuses all fields and validation from ActivityLog.\r\n\r\n @author Your Name\r\n @version 2026-12-09\r\n
 comment1.params=noise sleep homework screenTime mineTime food preMine where
 comment1.target=fullSet(int, int, double, double, double, boolean, boolean, java.lang.String)
-comment1.text=\r\n Constructor for objects of class data_organizers\r\n
-comment10.params=noise sleep homework screenTime mineTime food preMine where
-comment10.target=void setFullData(int, int, double, double, double, boolean, boolean, java.lang.String)
-comment2.target=int getNoise()
-comment3.target=int getSleep()
-comment4.target=double getHomework()
-comment5.target=double getScreenTime()
-comment6.target=double getMineTime()
-comment7.target=boolean getFood()
-comment8.target=boolean getPreMine()
-comment9.target=java.lang.String getWhere()
-numComments=11
+comment1.text=\r\n Constructs a standard fullSet session record.\r\n\r\n @param noise      ambient noise level (0-120 dB)\r\n @param sleep      hours slept (0-24)\r\n @param homework   hours of homework (0-24)\r\n @param screenTime hours of screen time (0-24)\r\n @param mineTime   speed-bridge time in seconds (0-120)\r\n @param food       true if user was eating while playing\r\n @param preMine    true if warmed up in Minecraft earlier\r\n @param where      session location\r\n @throws InvalidHabitDataException if validation fails\r\n
+comment2.target=java.lang.String getSessionType()
+comment3.target=double calculateBalanceScore()
+numComments=4

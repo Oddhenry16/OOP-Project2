@@ -1,11 +1,13 @@
 #BlueJ class context
-#Tue Dec 08 11:04:31 CST 2026
+#Wed Dec 09 11:42:18 CST 2026
 comment0.target=grapghs
-comment0.text=\r\n Write a description of class grapghs here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
-comment1.target=void findgraph()
-comment2.target=grapghs()
-comment2.text=\r\n Constructor for objects of class grapghs\r\n
-comment3.params=y
-comment3.target=int sampleMethod(int)
-comment3.text=\r\n An example of a method - replace this comment with your own\r\n\r\n @param  y  a sample parameter for a method\r\n @return    the sum of x and y\r\n
+comment0.text=\r\n Custom JPanel that draws a daily bar chart comparing average Sleep Hours\r\n and average Speed-Bridge Time (seconds) per date. Displays an error message if no data exists.\r\n\r\n @author Your Name\r\n @version 2026-12-09\r\n
+comment1.params=dailyData
+comment1.target=grapghs(java.util.TreeMap)
+comment1.text=\r\n Constructs the chart panel with date-grouped records.\r\n\r\n @param dailyData TreeMap mapping each date to its list of ActivityLog runs\r\n
+comment2.params=dailyData
+comment2.target=void setDailyData(java.util.TreeMap)
+comment2.text=\r\n Updates the chart dataset and repaints.\r\n\r\n @param dailyData updated TreeMap of daily records\r\n
+comment3.params=g
+comment3.target=void paintComponent(java.awt.Graphics)
 numComments=4
